@@ -1,0 +1,150 @@
+import java.util.Scanner;
+
+public class JavaApplication4 {
+
+    private class TaskNode {
+        String title;
+        TaskNode next;
+        TaskNode(String title) { this.title = title; }
+    }
+
+    private TaskNode head;
+
+    public void addTask(String title) {
+        TaskNode node = new TaskNode(title);
+        if (head == null) head = node;
+        else {
+            TaskNode cur = head;
+            while (cur.next != null) cur = cur.next;
+            cur.next = node;
+        }
+        System.out.println("Task added!");
+    }
+
+    public void deleteTask(String title) {
+        if (head == null) {
+            System.out.println("List is empty.");
+            return;
+        }
+        if (head.title.equals(title)) {
+            head = head.next;
+            System.out.println("Task deleted!");
+            return;
+        }
+        TaskNode cur = head;
+        while (cur.next != null && !cur.next.title.equals(title)) {
+            cur = cur.next;
+        }
+        if (cur.next == null) System.out.println("Task not found.");
+        else {
+            cur.next = cur.next.next;
+            System.out.println("Task deleted!");
+        }
+    }
+
+    public void printTasks() {
+        if (head == null) {
+            System.out.println("No tasks.");
+            return;
+        }
+        System.out.println("Your Tasks:");
+        TaskNode cur = head;
+        while (cur != null) {
+            System.out.println("- " + cur.title);
+            cur = cur.next;
+        }
+    }
+
+    public boolean contains(String title) {
+        TaskNode cur = head;
+        while (cur != null) {
+            if (cur.title.equals(title)) return true;
+            cur = cur.next;
+        }
+        return false;
+    }
+
+    public int countTasks() {
+        int cnt = 0;
+        TaskNode cur = head;
+        while (cur != null) {
+            cnt++;
+            cur = cur.next;
+        }
+        return cnt;
+    }
+
+    public void insertTaskAt(String title, int index) {
+        TaskNode node = new TaskNode(title);
+        if (index <= 0 || head == null) {
+            node.next = head;
+            head = node;
+        } else {
+            TaskNode cur = head;
+            int i = 0;
+            while (cur.next != null && i < index - 1) {
+                cur = cur.next;
+                i++;
+            }
+            node.next = cur.next;
+            cur.next = node;
+        }
+        System.out.println("Task inserted at index " + index + "!");
+    }
+
+    public static void main(String[] args) {
+        JavaApplication4 todo = new JavaApplication4();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n1. Add task");
+            System.out.println("2. Delete task");
+            System.out.println("3. View all tasks");
+            System.out.println("4. Search task");
+            System.out.println("5. Count ta1sks (bonus)");
+            System.out.println("6. Insert task at index (bonus)");
+            System.out.println("7. Exit");
+            System.out.print("Enter choice: ");
+            choice = Integer.parseInt(scanner.nextLine());
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task title: ");
+                    todo.addTask(scanner.nextLine());
+                    break;
+                case 2:
+                    System.out.print("Enter task title to delete: ");
+                    todo.deleteTask(scanner.nextLine());
+                    break;
+                case 3:
+                    todo.printTasks();
+                    break;
+                case 4:
+                    System.out.print("Enter task title to search: ");
+                    System.out.println(
+                        todo.contains(scanner.nextLine()) ? "Task exists!" : "Task not found."
+                    );
+                    break;
+                case 5:
+                    System.out.println("Total tasks: " + todo.countTasks());
+                    break;
+                case 6:
+                    System.out.print("Enter task title: ");
+                    String title = scanner.nextLine();
+                    System.out.print("Enter index: ");
+                    int index = Integer.parseInt(scanner.nextLine());
+                    todo.insertTaskAt(title, index);
+                    break;
+                case 7:
+                    System.out.println("Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 7);
+
+        scanner.close();
+    }
+}
